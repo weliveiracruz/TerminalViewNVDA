@@ -1,0 +1,169 @@
+msgid ""
+msgstr "Project-Id-Version: terminalViewNVDA\nLanguage: pt_BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Terminal View"
+msgstr "Terminal View"
+
+msgid "Opens the viewer with the requests and responses of the terminal"
+msgstr "Abre o visualizador com os pedidos e respostas do terminal"
+
+msgid "Output of {command}"
+msgstr "Saída de {command}"
+
+msgid "Terminal View is off"
+msgstr "O Terminal View está desligado"
+
+msgid "This terminal does not expose its text to screen readers. Terminal View cannot read it."
+msgstr "Este terminal não expõe o texto para leitores de tela. O Terminal View não consegue lê-lo."
+
+msgid "No terminal found. Focus a terminal and try again."
+msgstr "Nenhum terminal encontrado. Vá para um terminal e tente de novo."
+
+msgid "no command"
+msgstr "sem comando"
+
+msgid "Only for responses longer than (seconds):"
+msgstr "Só para respostas que levarem mais de (segundos):"
+
+msgid "Without a prompt (e.g. AI chats), consider it done after this many seconds without changes:"
+msgstr "Sem prompt (ex.: conversas com IA), considerar pronto após estes segundos sem mudanças:"
+
+msgid "Prompt patterns (one regular expression per line, empty = default):"
+msgstr "Padrões de prompt (uma expressão regular por linha, vazio = padrão):"
+
+msgid "Blocks kept per terminal:"
+msgstr "Blocos guardados por terminal:"
+
+msgid "Debug log:"
+msgstr "Registro de depuração:"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Events only"
+msgstr "Só eventos"
+
+msgid "Events and text"
+msgstr "Eventos e texto"
+
+msgid "&Enable Terminal View"
+msgstr "&Ativar o Terminal View"
+
+msgid "In the viewer, &follow the newest request"
+msgstr "No visualizador, &acompanhar o pedido mais recente"
+
+msgid "Show table rows with the column &names"
+msgstr "Mostrar linhas de tabela com o &nome das colunas"
+
+msgid "Play a &sound when the terminal finishes responding"
+msgstr "Tocar um &som quando o terminal terminar de responder"
+
+msgid "When copying, include the prompt and &command"
+msgstr "Ao copiar, incluir o prompt e o c&omando"
+
+msgid "When copying, &join lines wrapped by the window width"
+msgstr "Ao copiar, &unir linhas quebradas pela largura da janela"
+
+msgid "&Text of the response"
+msgstr "&Texto da resposta"
+
+msgid "Text to find:"
+msgstr "Texto a pesquisar:"
+
+msgid "Find"
+msgstr "Pesquisar"
+
+msgid "Not found"
+msgstr "Não encontrado"
+
+msgid "Terminal output viewer"
+msgstr "Visualizador de saída do terminal"
+
+msgid "&Copy item (Ctrl+C)"
+msgstr "&Copiar item (Ctrl+C)"
+
+msgid "&Find... (Ctrl+F)"
+msgstr "&Pesquisar... (Ctrl+F)"
+
+msgid "Ta&ble view (Ctrl+T)"
+msgstr "Ver como &tabela (Ctrl+T)"
+
+msgid "&Latest"
+msgstr "Mais &recente"
+
+msgid "Clo&se"
+msgstr "&Fechar"
+
+msgid "Nothing to copy"
+msgstr "Nada para copiar"
+
+msgid "&Requests and responses"
+msgstr "&Pedidos e respostas"
+
+msgid "Copied: {lines}"
+msgstr "Copiado: {lines}"
+
+msgid "running"
+msgstr "em execução"
+
+msgid "finished in {duration}"
+msgstr "concluído em {duration}"
+
+msgid "{pos}. {command} — {status}, {lines}"
+msgstr "{pos}. {command} — {status}, {lines}"
+
+msgid "Request: {command}"
+msgstr "Pedido: {command}"
+
+msgid "Response: waiting for output"
+msgstr "Resposta: aguardando saída"
+
+msgid "Response: no output"
+msgstr "Resposta: sem saída"
+
+msgid "failed with code {code} in {duration}"
+msgstr "falhou com código {code} em {duration}"
+
+msgid "Response: {lines}"
+msgstr "Resposta: {lines}"
+
+msgid "... {n} more lines in the text box below"
+msgstr "... mais {n} linhas no campo de texto abaixo"
+
+msgid "Table with {rows} and {cols}. Press NVDA+Alt+T then T to browse it."
+msgstr "Tabela com {rows} e {cols}. Pressione NVDA+Alt+T e depois T para navegar nela."
+
+msgid "Table {n}: {rows}, {cols}"
+msgstr "Tabela {n}: {rows}, {cols}"
+
+msgid "Column {n}"
+msgstr "Coluna {n}"
+
+msgid "No table found in this output."
+msgstr "Nenhuma tabela encontrada nesta saída."
+
+msgid "{h} h {m} min"
+msgstr "{h} h {m} min"
+
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+msgid "{n} row"
+msgid_plural "{n} rows"
+msgstr[0] "{n} linha"
+msgstr[1] "{n} linhas"
+
+msgid "{n} column"
+msgid_plural "{n} columns"
+msgstr[0] "{n} coluna"
+msgstr[1] "{n} colunas"
+
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} linha"
+msgstr[1] "{n} linhas"
+
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] "{n} segundo"
+msgstr[1] "{n} segundos"
