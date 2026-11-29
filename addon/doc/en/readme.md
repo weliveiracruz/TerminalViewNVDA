@@ -14,11 +14,11 @@ Each command is an item with two children: **Request** (the command you sent) an
 | Ctrl+F | Find in requests and responses |
 | F3 / Shift+F3 | Next / previous match |
 | Ctrl+T | Show the response as a navigable table |
-| Enter on a line | Move to the text box at that line |
+| Enter in the tree | Move to the full terminal text, at that item's line |
 | Alt+L | Go to the latest request |
 | Escape | Close and return to the terminal |
 
-While the viewer is open, the tree follows the terminal: a new item appears as soon as you send a command and response lines are added as they arrive, even with focus in the viewer. If you are on the latest request, the selection moves to the new one.
+While the viewer is open, the tree follows the terminal: a new item appears as soon as you send a command and response lines are added as they arrive, even with focus in the viewer. If you are on the latest request, the selection moves to the new one. Below the tree, the **Full terminal text** field holds every command and response, like the terminal itself; Enter on any tree item moves there at that item's line, and new output is appended without moving your reading position.
 
 ## Completion sound
 

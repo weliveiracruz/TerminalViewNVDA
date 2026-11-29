@@ -22,7 +22,7 @@ SINGULAR = {
 	"Play a &sound when the terminal finishes responding": "Tocar um &som quando o terminal terminar de responder",
 	"When copying, include the prompt and &command": "Ao copiar, incluir o prompt e o c&omando",
 	"When copying, &join lines wrapped by the window width": "Ao copiar, &unir linhas quebradas pela largura da janela",
-	"&Text of the response": "&Texto da resposta",
+	"Full terminal &text": "&Texto completo do terminal",
 	"Text to find:": "Texto a pesquisar:",
 	"Find": "Pesquisar",
 	"Not found": "Não encontrado",

@@ -64,8 +64,8 @@ msgstr "Ao copiar, incluir o prompt e o c&omando"
 msgid "When copying, &join lines wrapped by the window width"
 msgstr "Ao copiar, &unir linhas quebradas pela largura da janela"
 
-msgid "&Text of the response"
-msgstr "&Texto da resposta"
+msgid "Full terminal &text"
+msgstr "&Texto completo do terminal"
 
 msgid "Text to find:"
 msgstr "Texto a pesquisar:"

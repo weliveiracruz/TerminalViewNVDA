@@ -74,7 +74,7 @@ def test_does_not_steal_selection_when_reading_older_block(plugin):
 	assert len(v.tree.top()) == 3 and v.tree.GetSelection() is first
 
 
-def test_copy_items_and_activate(plugin):
+def test_copy_items(plugin):
 	obj, _ = make_terminal(plugin)
 	type_and_run(obj, "ipconfig", ["IPv4: 10.0.0.2", "Mask: 255.0.0.0"])
 	finish(obj)
@@ -83,18 +83,89 @@ def test_copy_items_and_activate(plugin):
 	v.tree.SelectItem(req)
 	v._copyItem()
 	assert rec.clipboard == "ipconfig"
-	line = resp.children[1]
-	v.tree.SelectItem(line)
+	v.tree.SelectItem(resp.children[1])
 	v._copyItem()
 	assert rec.clipboard == "Mask: 255.0.0.0"
 	v.tree.SelectItem(resp)
 	v._copyItem()
 	assert rec.clipboard == "IPv4: 10.0.0.2\nMask: 255.0.0.0"
 	assert rec.messages[-1] == "Copied: 2 lines"
-	v.tree.SelectItem(line)
-	v.tree.fire(wx_stub.wx.EVT_TREE_ITEM_ACTIVATED, type("E", (), {"GetItem": lambda self: line, "Skip": lambda self: None})())
+
+
+class Key:
+	def __init__(self, code, ctrl=False, shift=False):
+		self.code, self.ctrl, self.shift, self.skipped = code, ctrl, shift, False
+
+	def GetKeyCode(self):
+		return self.code
+
+	def ControlDown(self):
+		return self.ctrl
+
+	def ShiftDown(self):
+		return self.shift
+
+	def Skip(self):
+		self.skipped = True
+
+
+def three_commands(plugin):
+	obj, _ = make_terminal(plugin)
+	type_and_run(obj, "echo um", ["um"])
+	finish(obj)
+	type_and_run(obj, "dir", [" a.txt", " b.txt", " c.txt"])
+	finish(obj)
+	type_and_run(obj, "echo tres", ["tres"])
+	finish(obj)
+	return obj, open_viewer(plugin)
+
+
+def test_text_field_has_whole_terminal(plugin):
+	obj, v = three_commands(plugin)
+	assert v.text.GetValue() == "C:\\>echo um\num\n\nC:\\>dir\n a.txt\n b.txt\n c.txt\n\nC:\\>echo tres\ntres"
+
+
+def test_enter_on_tree_line_goes_to_that_line_in_full_text(plugin):
+	obj, v = three_commands(plugin)
+	dir_block = v.tree.top()[1]
+	line_b = dir_block.children[1].children[1]
+	v.tree.SetFocus()
+	v.tree.SelectItem(line_b)
+	key = Key(wx_stub.wx.WXK_RETURN)
+	v._onCharHook(key)
+	assert not key.skipped
 	assert wx_stub.wx.focus["win"] is v.text
-	assert v.text.insertion == len("IPv4: 10.0.0.2\n")
+	assert v.text.current_line() == " b.txt"
+	# pedido e bloco vão para a linha do comando; a resposta, para a primeira linha dela
+	for item, expected in ((dir_block.children[0], "C:\\>dir"), (dir_block, "C:\\>dir"), (dir_block.children[1], " a.txt")):
+		v.tree.SetFocus()
+		v.tree.SelectItem(item)
+		v._onCharHook(Key(wx_stub.wx.WXK_NUMPAD_ENTER))
+		assert v.text.current_line() == expected
+	# a ativação pelo próprio controle (duplo clique) faz o mesmo
+	v.tree.SelectItem(v.tree.top()[2].children[1].children[0])
+	v.tree.fire(wx_stub.wx.EVT_TREE_ITEM_ACTIVATED)
+	assert v.text.current_line() == "tres"
+
+
+def test_reading_position_kept_while_new_output_arrives(plugin):
+	obj, v = three_commands(plugin)
+	v.tree.SetFocus()
+	v.tree.SelectItem(v.tree.top()[0].children[1].children[0])
+	v._onCharHook(Key(wx_stub.wx.WXK_RETURN))
+	assert v.text.current_line() == "um"
+	type_and_run(obj, "ping host", ["Resposta 1", "Resposta 2"])
+	assert v.text.GetValue().endswith("C:\\>ping host\nResposta 1\nResposta 2")
+	assert v.text.appended >= 1  # acrescentado, não recriado
+	assert v.text.current_line() == "um"  # o cursor ficou onde o usuário estava lendo
+
+
+def test_selection_moves_caret_without_leaving_tree(plugin):
+	obj, v = three_commands(plugin)
+	v.tree.SetFocus()
+	v.tree.SelectItem(v.tree.top()[2])
+	assert wx_stub.wx.focus["win"] is v.tree
+	assert v.text.current_line() == "C:\\>echo tres"
 
 
 def test_find_in_tree(plugin):

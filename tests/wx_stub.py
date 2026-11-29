@@ -10,7 +10,7 @@ _ids = itertools.count(1)
 for name, value in dict(
 	ID_OK=5100, ID_CLOSE=5101, ID_CANCEL=5102, HORIZONTAL=4, VERTICAL=8, ALL=0xF0, EXPAND=0x2000,
 	DEFAULT_DIALOG_STYLE=1, RESIZE_BORDER=2, TR_HAS_BUTTONS=1, TR_HIDE_ROOT=2, TR_LINES_AT_ROOT=4, TR_SINGLE=8,
-	TE_MULTILINE=1, TE_READONLY=2, TE_DONTWRAP=4, HSCROLL=8, WXK_F3=342,
+	TE_MULTILINE=1, TE_READONLY=2, TE_DONTWRAP=4, HSCROLL=8, WXK_F3=342, WXK_RETURN=13, WXK_NUMPAD_ENTER=370,
 	EVT_TREE_SEL_CHANGED="sel", EVT_TREE_ITEM_ACTIVATED="act", EVT_BUTTON="button", EVT_CLOSE="close",
 	EVT_CHAR_HOOK="char", EVT_LISTBOX="listbox", EVT_CHOICE="choice",
 ).items():
@@ -141,6 +141,26 @@ class TextCtrl(Window):
 
 	def SetInsertionPoint(self, p):
 		self.insertion = p
+
+	def GetInsertionPoint(self):
+		return self.insertion
+
+	def AppendText(self, t):
+		self.value += t
+		self.insertion = len(self.value)  # como no wx: o cursor vai para o fim
+		self.appended = getattr(self, "appended", 0) + 1
+
+	def PositionToXY(self, pos):
+		before = self.value[:pos]
+		row = before.count("\n")
+		col = len(before) - (before.rfind("\n") + 1)
+		return True, col, row
+
+	def row(self):
+		return self.PositionToXY(self.insertion)[2]
+
+	def current_line(self):
+		return self.value.split("\n")[self.row()]
 
 	def ShowPosition(self, p):
 		pass

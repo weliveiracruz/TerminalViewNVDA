@@ -14,6 +14,7 @@ from gui import guiHelper
 
 from .engine import clipformat
 from .engine.outline import OutlineSync, build_outline
+from .engine.transcript import Transcript, build_transcript
 from .engine.session import TerminalSession
 from .engine.text import lines_text
 
@@ -88,9 +89,9 @@ class OutputViewer(wx.Dialog):
 			self, style=wx.TR_HAS_BUTTONS | wx.TR_HIDE_ROOT | wx.TR_LINES_AT_ROOT | wx.TR_SINGLE, size=(700, 320)
 		)
 		helper.addItem(self.tree, flag=wx.EXPAND, proportion=1)
-		# Translators: label of the read-only text of the selected response.
+		# Translators: label of the read-only field with the whole terminal text (every command and response).
 		self.text = helper.addLabeledControl(
-			_("&Text of the response"), wx.TextCtrl, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_DONTWRAP | wx.HSCROLL, size=(700, 180)
+			_("Full terminal &text"), wx.TextCtrl, style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_DONTWRAP | wx.HSCROLL, size=(700, 220)
 		)
 		buttons = guiHelper.ButtonHelper(wx.HORIZONTAL)
 		# Translators: button that copies the selected tree item.
@@ -110,7 +111,8 @@ class OutputViewer(wx.Dialog):
 		self.backend = TreeBackend(self.tree)
 		self.sync = OutlineSync(self.backend)
 		self.sync.sync(build_outline(session))
-		self._shownKey: Optional[int] = None
+		self._transcript = Transcript()
+		self._updateTranscript()
 
 		self.tree.Bind(wx.EVT_TREE_SEL_CHANGED, self._onSelChanged)
 		self.tree.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self._onActivate)
@@ -168,40 +170,53 @@ class OutputViewer(wx.Dialog):
 			self.tree.SetFocus()
 
 	def _onSelChanged(self, evt):
-		self._showText()
+		# O cursor do campo de texto acompanha a seleção da árvore (sem tirar o foco dela)
+		self._caretToSelection()
 
-	def _showText(self, force=False):
+	def _caretToSelection(self) -> bool:
 		data = self._data()
 		if data is None:
-			return
+			return False
 		kind, key, idx = data
-		blk = self._block(key)
-		if blk is None:
-			return
-		if kind == "request":
-			text = blk.prompt.rstrip() or blk.command
-			row = 0
-		else:
-			text = "\n".join(clipformat.clean_lines(blk.lines))
-			row = max(0, idx)
-		changed = force or key != self._shownKey or self.text.GetValue() != text
-		# Não mexe no campo de texto enquanto o usuário está lendo nele
-		if changed and self.FindFocus() is not self.text:
-			self.text.SetValue(text)
-			pos = self.text.XYToPosition(0, row)
-			pos = pos if pos >= 0 else 0
-			self.text.SetInsertionPoint(pos)
-			self.text.ShowPosition(pos)
-		self._shownKey = key
+		row = self._transcript.row_for(key, kind, idx)
+		if row is None:
+			return False
+		pos = self.text.XYToPosition(0, row)
+		pos = pos if pos >= 0 else 0
+		self.text.SetInsertionPoint(pos)
+		self.text.ShowPosition(pos)
+		return True
+
+	def _activate(self):
+		"""Enter na árvore: vai para o campo de texto completo, na linha do item."""
+		self._updateTranscript()
+		if self._caretToSelection():
+			self.text.SetFocus()
 
 	def _onActivate(self, evt):
-		"""Enter numa linha ou na resposta leva ao campo de texto, já naquela linha."""
-		data = self._data(evt.GetItem())
-		if data and data[0] in ("line", "response"):
-			self._showText(force=True)
-			self.text.SetFocus()
+		self._activate()
+
+	def _caretRow(self) -> int:
+		res = self.text.PositionToXY(self.text.GetInsertionPoint())
+		# wxPython 4 devolve (ok, coluna, linha)
+		return res[-1] if res and (len(res) < 3 or res[0]) else 0
+
+	def _updateTranscript(self) -> None:
+		"""Atualiza o texto completo sem tirar o cursor do lugar onde o usuário está lendo."""
+		new = build_transcript(self.session)
+		old_text, new_text = self._transcript.text, new.text
+		self._transcript = new
+		if new_text == old_text:
+			return
+		if old_text and new_text.startswith(old_text):
+			pos = self.text.GetInsertionPoint()
+			self.text.AppendText(new_text[len(old_text):])
+			self.text.SetInsertionPoint(pos)
 		else:
-			evt.Skip()
+			row = self._caretRow() if old_text else 0
+			self.text.SetValue(new_text)
+			pos = self.text.XYToPosition(0, min(row, max(0, len(new.lines) - 1)))
+			self.text.SetInsertionPoint(pos if pos >= 0 else 0)
 
 	# --- atualização ao vivo ---
 	def _onSessionChange(self, session, kind):
@@ -219,11 +234,10 @@ class OutputViewer(wx.Dialog):
 		keys = self.sync.keys
 		newBlock = bool(keys) and (not keysBefore or keys[-1] != keysBefore[-1])
 		follow = self.session.settings.get("followLatest", True)
+		self._updateTranscript()
 		if newBlock and wasOnLatest and follow and self.FindFocus() is not self.text:
 			# Quem está no pedido mais recente acompanha o próximo; o NVDA anuncia o item novo
 			self._selectLatest()
-		else:
-			self._showText()
 
 	# --- cópia ---
 	def _itemText(self) -> str:
@@ -320,6 +334,9 @@ class OutputViewer(wx.Dialog):
 		key = evt.GetKeyCode()
 		if evt.ControlDown() and key == ord("F"):
 			self._askFind()
+		elif key in (wx.WXK_RETURN, wx.WXK_NUMPAD_ENTER) and self.FindFocus() is self.tree:
+			# Numa caixa de diálogo o Enter não chega à árvore: tratamos aqui
+			self._activate()
 		elif evt.ControlDown() and key == ord("T"):
 			self._showTable()
 		elif key == wx.WXK_F3:

@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## 1.5.1 — 29/11/2026
+
+- O campo de texto do visualizador agora tem o **texto completo do terminal** (cada comando seguido da resposta), não só a resposta selecionada.
+- **Enter** na árvore leva a esse campo, na linha do item: comando, primeira linha da resposta ou a linha escolhida. Antes o Enter não chegava à árvore dentro da janela.
+- Respostas novas entram no fim do campo sem tirar o cursor do lugar onde você está lendo.
+
 ## 1.5.0 — 28/11/2026
 
 Primeira versão publicada como **Terminal View** (TerminalViewNVDA).

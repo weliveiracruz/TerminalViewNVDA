@@ -19,11 +19,11 @@ O título de cada item mostra o número, o comando, o estado (em execução ou c
 | Ctrl+F | Pesquisa em pedidos e respostas |
 | F3 / Shift+F3 | Próxima / anterior ocorrência |
 | Ctrl+T | Mostra a resposta como tabela navegável |
-| Enter numa linha | Vai para o campo de texto, já naquela linha |
+| Enter na árvore | Vai para o texto completo do terminal, na linha do item |
 | Alt+R | Vai para o pedido mais recente |
 | Esc | Fecha e volta ao terminal |
 
-Abaixo da árvore, o campo **Texto da resposta** mostra a resposta inteira do item escolhido, para você selecionar trechos com Shift e copiar com Ctrl+C.
+Abaixo da árvore, o campo **Texto completo do terminal** tem tudo o que aconteceu, como no próprio terminal: cada comando seguido da sua resposta. Nele você lê com as setas, seleciona trechos com Shift e copia com Ctrl+C. O **Enter** em qualquer item da árvore leva a esse campo, já na linha do item. Num comando, você cai na linha do comando, e numa linha da resposta, nessa mesma linha. Quando uma resposta nova chega, ela entra no fim do campo sem tirar o cursor do lugar onde você está lendo.
 
 ## Atualização ao vivo
 

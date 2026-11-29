@@ -6,7 +6,7 @@ Visualizador em árvore dos pedidos e respostas do terminal (NVDA+Alt+T), com pe
 
 ## Instalar
 
-Baixe o arquivo `terminalViewNVDA-1.5.0.nvda-addon` na página de [Releases](https://github.com/weliveiracruz/TerminalViewNVDA/releases), abra-o com o NVDA em execução e confirme a instalação. Requer NVDA 2024.1 ou mais recente (declarado compatível até a série 2026.x).
+Baixe o arquivo `terminalViewNVDA-1.5.1.nvda-addon` na página de [Releases](https://github.com/weliveiracruz/TerminalViewNVDA/releases), abra-o com o NVDA em execução e confirme a instalação. Requer NVDA 2024.1 ou mais recente (declarado compatível até a série 2026.x).
 
 O manual do usuário fica em `addon/doc/pt_BR/readme.md` e também no NVDA: Ferramentas → Loja de complementos → Terminal View → Ajuda.
 
@@ -35,6 +35,7 @@ addon/
       tracker.py                 diff de capturas e segmentação em blocos pedido → resposta
       session.py                 histórico por terminal e avisos de mudança para o visualizador
       outline.py                 árvore de pedidos e respostas com atualização incremental
+      transcript.py              texto completo do terminal e a linha de cada item da árvore
       tables.py                  detecção de tabelas e página HTML navegável
       completion.py              fim da resposta: volta do prompt ou silêncio na tela
       blocks.py, prompts.py, terminals.py, settings.py, clipformat.py, locate.py, text.py, i18n.py
